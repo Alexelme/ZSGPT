@@ -3,8 +3,20 @@ import React from "react";
 export default function ProjectCard({ project, large = false }) {
   return (
     <article className={large ? "project-card project-card--large" : "project-card"}>
-      <a className="project-card__media" href={project.detailUrl} aria-label={project.title}>
-        <img src={project.cover} alt={project.title} loading="lazy" decoding="async" />
+      <a
+        className="project-card__media protected-media"
+        href={project.detailUrl}
+        aria-label={project.title}
+        onContextMenu={(event) => event.preventDefault()}
+      >
+        <img
+          src={project.cover}
+          alt={project.title}
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+          onContextMenu={(event) => event.preventDefault()}
+        />
         <div className="project-card__shade" />
         <span className="project-card__tag">{project.typeLabel}</span>
       </a>

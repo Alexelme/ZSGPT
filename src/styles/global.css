@@ -49,6 +49,13 @@ video {
   max-width: 100%;
 }
 
+img,
+.protected-media {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 .site-shell {
   min-height: 100vh;
   overflow-x: clip;
@@ -991,5 +998,31 @@ video {
   .contact__list div {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+  .featured__layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .featured .section-header {
+    position: static;
+    top: auto;
+    gap: 10px;
+  }
+
+  .featured .section-header p {
+    max-width: none;
+  }
+
+  .featured .featured__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featured .project-card__media,
+  .featured .project-card--large .project-card__media {
+    aspect-ratio: 2 / 2.55;
   }
 }

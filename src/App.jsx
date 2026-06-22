@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
 import FeaturedProjects from "./components/FeaturedProjects.jsx";
@@ -11,6 +11,27 @@ import { featuredProjects } from "./data/featuredProjects.js";
 import { contact } from "./data/contact.js";
 
 export default function App() {
+  useEffect(() => {
+    const blockImageActions = (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) {
+        return;
+      }
+
+      if (target.closest("img, .protected-media")) {
+        event.preventDefault();
+      }
+    };
+
+    document.addEventListener("contextmenu", blockImageActions);
+    document.addEventListener("dragstart", blockImageActions);
+
+    return () => {
+      document.removeEventListener("contextmenu", blockImageActions);
+      document.removeEventListener("dragstart", blockImageActions);
+    };
+  }, []);
+
   return (
     <div className="site-shell">
       <Navbar />
