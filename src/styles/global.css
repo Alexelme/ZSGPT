@@ -432,6 +432,10 @@ video {
   line-height: 1.8;
 }
 
+.contact .section-header h2 {
+  line-height: 1.08;
+}
+
 .featured__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
