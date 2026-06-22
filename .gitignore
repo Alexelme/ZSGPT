@@ -1,0 +1,12 @@
+node_modules
+dist
+.vite
+.npm-cache
+.edge-test-profile
+.edge-test-*/
+external-browser-check.png
+dev-server.log
+edge-*.png
+source-assets/
+.DS_Store
+*.local
