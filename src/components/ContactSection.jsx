@@ -26,7 +26,6 @@ export default function ContactSection({ contact }) {
     <section className="contact" id="contact">
       <div className="container contact__inner">
         <SectionHeader
-          line-height="3"
           eyebrow="Contact"
           title="专属定制设计方案，让您的品牌脱颖而出"
           description="品牌视觉、商业图像、广告设计、餐饮与电商项目等均可沟通定制。"
